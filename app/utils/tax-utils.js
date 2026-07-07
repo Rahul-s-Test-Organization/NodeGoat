@@ -7,6 +7,9 @@ const TAX_RULES = {
 
 function calculateTax(amount, region) {
     const rule = TAX_RULES[region];
+    if (!rule) {
+        throw new Error("Invalid region provided");
+    }
     return (amount * rule.rate).toFixed(2);
 }
 
