@@ -1,6 +1,7 @@
 "use strict";
 
 function getAgeBracketLabel(age) {
+    if (age === undefined) throw new Error("Age is required");
     const brackets = ["child", "teen", "adult", "senior"];
     let index = 0;
     if (age > 12) index = 1;
