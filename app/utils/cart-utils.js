@@ -2,7 +2,7 @@
 
 function getMostExpensiveItem(cartItems) {
     const mostExpensive = cartItems.reduce((max, item) => {
-        if (item.price > max.price) return item;
+        return item.price > max.price ? item : max;
     });
     return mostExpensive.name.toUpperCase();
 }
